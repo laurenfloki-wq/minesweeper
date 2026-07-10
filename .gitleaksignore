@@ -1,0 +1,3 @@
+# False positive: localStorage key name for the planner's client-side state,
+# not a credential (obracerta/src/components/planner/Planner.tsx).
+88c86a79e03f958ff23c899100cfce1ea15897dc:obracerta/src/components/planner/Planner.tsx:generic-api-key:45
