@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens (Section 12). Colour values are duplicated from
+ * src/config/brand.ts, the single source of truth - keep in sync.
+ */
+@theme {
+  --color-navy: #16233a;
+  --color-navy-800: #1d2d4a;
+  --color-navy-700: #26395c;
+  --color-paper: #edebe3;
+  --color-paper-50: #f6f5f0;
+  --color-amber: #c9aa45;
+  --color-amber-600: #b0933a;
+  --color-concrete: #5c6b73;
+  --color-approval: #3e7d57;
+  --color-error: #b84a3e;
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-paper);
+  color: var(--color-navy);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+}
+
+/* Faint blueprint grid backdrop - signature element carried from the prototype. */
+.blueprint-grid {
+  background-image:
+    linear-gradient(rgba(22, 35, 58, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 35, 58, 0.05) 1px, transparent 1px),
+    linear-gradient(rgba(22, 35, 58, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 35, 58, 0.02) 1px, transparent 1px);
+  background-size:
+    100px 100px,
+    100px 100px,
+    20px 20px,
+    20px 20px;
+}
+
+.blueprint-grid-dark {
+  background-image:
+    linear-gradient(rgba(237, 235, 227, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(237, 235, 227, 0.06) 1px, transparent 1px);
+  background-size:
+    40px 40px,
+    40px 40px;
+}
+
+/* Accessible focus states (WCAG 2.1 AA). */
+:focus-visible {
+  outline: 2px solid var(--color-amber-600);
+  outline-offset: 2px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
