@@ -1,0 +1,73 @@
+name: ObraCerta CI
+
+on:
+  push:
+    branches: [main]
+    paths: ['obracerta/**', '.github/workflows/obracerta-ci.yml']
+  pull_request:
+    branches: [main]
+    paths: ['obracerta/**', '.github/workflows/obracerta-ci.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: obracerta-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: obracerta
+
+jobs:
+  verify:
+    name: typecheck, lint, unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: obracerta/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run test:coverage
+
+  policy-tests:
+    name: RLS policy tests (shadow database)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: obracerta_shadow
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run policy suite
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/obracerta_shadow
+        run: bash supabase/tests/run-policy-tests.sh
+
+  e2e:
+    name: Playwright e2e (planner happy path)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: obracerta/package-lock.json
+      - run: npm ci
+      - run: npx playwright install chromium --with-deps
+      - run: npm run build
+      - run: npm run test:e2e

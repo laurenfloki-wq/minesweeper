@@ -7,7 +7,7 @@ import prettier from 'eslint-config-prettier';
 import globals from 'globals';
 
 export default tseslint.config(
-  { ignores: ['dist', 'coverage', 'tools/*.cjs', 'android', 'ios', 'node_modules'] },
+  { ignores: ['dist', 'coverage', 'tools/*.cjs', 'android', 'ios', 'node_modules', 'obracerta'] },
 
   js.configs.recommended,
   ...tseslint.configs.recommended,
