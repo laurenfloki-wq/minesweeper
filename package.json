@@ -21,7 +21,7 @@
     "@capacitor/app": "^8.0.0",
     "@capacitor/core": "^8.0.0",
     "@capacitor/haptics": "^8.0.0",
-    "@capacitor/status-bar": "^8.0.0",
+    "@capacitor/status-bar": "^8.0.3",
     "@fontsource-variable/bricolage-grotesque": "^5.0.0",
     "@fontsource/dm-mono": "^5.0.0",
     "react": "^19.0.0",
